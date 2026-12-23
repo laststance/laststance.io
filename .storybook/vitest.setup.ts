@@ -1,13 +1,7 @@
-import * as a11yAddonAnnotations from '@storybook/addon-a11y/preview'
-import { setProjectAnnotations } from '@storybook/nextjs-vite'
 import { beforeEach } from 'vitest'
 import { commands } from 'vitest/browser'
-import * as projectAnnotations from './preview'
 
-// This is an important step to apply the right configuration when testing your stories.
-// More info at: https://storybook.js.org/docs/api/portable-stories/portable-stories-vitest#setprojectannotations
-setProjectAnnotations([a11yAddonAnnotations, projectAnnotations])
-
+// `@storybook/addon-vitest` applies the annotations of preview.tsx and of the addons in main.ts itself.
 beforeEach(async () => {
   await commands.resetPointer()
 })

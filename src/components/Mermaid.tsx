@@ -54,7 +54,7 @@ export function Mermaid({ chart }: MermaidProps) {
           theme: resolvedTheme === 'dark' ? 'dark' : 'default',
           securityLevel: 'strict',
           fontFamily: 'inherit',
-          flowchart: { htmlLabels: true, curve: 'basis' },
+          flowchart: { curve: 'basis' },
           sequence: { useMaxWidth: true },
         })
 

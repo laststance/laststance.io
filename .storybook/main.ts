@@ -1,4 +1,7 @@
+import { fileURLToPath } from 'node:url'
+
 import type { StorybookConfig } from '@storybook/nextjs-vite'
+import { mergeConfig } from 'vite'
 
 const config: StorybookConfig = {
   stories: [
@@ -19,5 +22,12 @@ const config: StorybookConfig = {
     options: {},
   },
   staticDirs: ['../public'],
+  // tsconfig.json does not include this folder, so Storybook 11 leaves the `@/` imports of preview.tsx unresolved.
+  viteFinal: (config) =>
+    mergeConfig(config, {
+      resolve: {
+        alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) },
+      },
+    }),
 }
 export default config
