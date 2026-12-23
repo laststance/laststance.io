@@ -53,7 +53,8 @@ export function Mermaid({ chart }: MermaidProps) {
           startOnLoad: false,
           theme: resolvedTheme === 'dark' ? 'dark' : 'default',
           securityLevel: 'strict',
-          fontFamily: 'inherit',
+          // Mermaid 13 measures labels itself, so it needs the real font name: `inherit` gives boxes too small for the text.
+          fontFamily: getComputedStyle(document.body).fontFamily,
           flowchart: { curve: 'basis' },
           sequence: { useMaxWidth: true },
         })
