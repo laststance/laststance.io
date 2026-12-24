@@ -2,6 +2,8 @@
 # Documentation: https://docs.coderabbit.ai/getting-started/configure-coderabbit/
 
 language: 'en-US'
+# Values this file leaves out come from the CodeRabbit organization settings.
+inheritance: true
 tone_instructions: 'Be concise and constructive. Focus on bugs, security, and performance over style.'
 early_access: true
 
