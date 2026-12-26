@@ -44,6 +44,8 @@ allowBuilds:
   '@swc/core': true
   '@tailwindcss/oxide': true
   core-js-pure: true
+  # Only prints a message. Comes with @codesandbox/sandpack-react.
+  es5-ext: false
   esbuild: true
   node-pty: true
   sharp: true

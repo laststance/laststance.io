@@ -32,6 +32,28 @@ console.log(faker.person.firstName()) // Same name every time
 console.log(faker.location.city()) // Same city name every time
 ```
 
+Try it: the values stay the same however often this runs. Change the seed and you get a different set.
+
+<Playground title="faker.seed()" dependencies={{ '@faker-js/faker': '9.8.0' }}>
+
+```jsx
+import { faker } from '@faker-js/faker/locale/en'
+
+export default function App() {
+  faker.seed(123)
+
+  return (
+    <ul>
+      <li>{faker.person.firstName()}</li>
+      <li>{faker.location.city()}</li>
+      <li>{faker.color.human()}</li>
+    </ul>
+  )
+}
+```
+
+</Playground>
+
 ## Practical Example in Test Files
 
 Let's add the seed feature to the React Component.
