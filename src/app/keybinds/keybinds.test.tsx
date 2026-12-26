@@ -2,12 +2,12 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, test } from 'vitest'
 
 import { KEYBIND_GROUPS } from './keybinds'
-import KeybindsClient from './KeybindsClient'
+import KeybindSheet from './KeybindSheet'
 
 describe('keybinds cheat sheet', () => {
   test('keeps the #anchors of every section, so shared links still scroll to the right place', () => {
     // Arrange
-    const { container } = render(<KeybindsClient groups={KEYBIND_GROUPS} />)
+    const { container } = render(<KeybindSheet groups={KEYBIND_GROUPS} />)
 
     // Act
     const anchors = [...container.querySelectorAll('h2[id], h3[id]')].map(
@@ -44,7 +44,7 @@ describe('keybinds cheat sheet', () => {
 
   test('shows each shortcut next to its action, one key cap per key', () => {
     // Arrange
-    render(<KeybindsClient groups={KEYBIND_GROUPS} />)
+    render(<KeybindSheet groups={KEYBIND_GROUPS} />)
     const chromeTable = screen.getByRole('table', { name: 'Chrome shortcuts' })
 
     // Act

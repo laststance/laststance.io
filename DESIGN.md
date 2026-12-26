@@ -50,15 +50,15 @@ shadcn/ui HSL tokens with light + dark mappings.
 
 ### Accent palette — teal
 
-The single accent color across the site. Other hues (yellow, green, red) appear only for semantic states.
+The single accent color across the site. Other hues (yellow, green, red) appear only for semantic states. Never set text in `teal-500` on a light background: it is 2.42:1, and WCAG AA asks for 4.5:1 (`teal-700` is 5.36:1).
 
-| Use                                  | Light                          | Dark          | Tailwind                           |
-| ------------------------------------ | ------------------------------ | ------------- | ---------------------------------- |
-| Accent text (links, "Active" status) | `teal-700`                     | `teal-400`    | `text-teal-700 dark:text-teal-400` |
-| Accent base (link default)           | `teal-500` = `rgb(20,184,166)` | `teal-400`    | `text-teal-500`                    |
-| Link hover                           | `teal-600` = `rgb(13,148,136)` | `teal-400`    | `hover:text-teal-600`              |
-| Focus ring                           | `teal-500/50`                  | `teal-400/50` | `focus-visible:ring-teal-500/50`   |
-| Hover border (subtle)                | `teal-500/40`                  | `teal-400/40` | `hover:border-teal-500/40`         |
+| Use                                  | Light         | Dark          | Tailwind                           |
+| ------------------------------------ | ------------- | ------------- | ---------------------------------- |
+| Accent text (links, "Active" status) | `teal-700`    | `teal-400`    | `text-teal-700 dark:text-teal-400` |
+| Hover on neutral links (nav, footer) | `teal-700`    | `teal-400`    | `link-hover`                       |
+| Hover on accent links                | `teal-800`    | `teal-300`    | `hover:text-teal-800`              |
+| Focus ring                           | `teal-500/50` | `teal-400/50` | `focus-visible:ring-teal-500/50`   |
+| Hover border (subtle)                | `teal-500/40` | `teal-400/40` | `hover:border-teal-500/40`         |
 
 ### Text color variants (`Text` primitive)
 

@@ -16,9 +16,10 @@ export const NavItem: React.FC<ComponentProps<typeof Link>> = ({
     <li>
       <Link
         href={href}
+        aria-current={isActive ? 'page' : undefined}
         className={clsx(
           'relative inline-flex min-h-11 items-center px-3 py-2 transition',
-          isActive ? 'text-teal-500 dark:text-teal-400' : 'link-hover',
+          isActive ? 'text-teal-700 dark:text-teal-400' : 'link-hover',
         )}
         {...rest}
       >

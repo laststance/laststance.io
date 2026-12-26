@@ -15,7 +15,7 @@ export type KeybindGroup = KeybindSection & {
   readonly subgroups: readonly KeybindSection[]
 }
 
-/** The keybind cheat sheet in display order, rendered by {@link KeybindsClient}. */
+/** The keybind cheat sheet in display order, rendered by {@link KeybindSheet}. */
 export const KEYBIND_GROUPS: readonly KeybindGroup[] = [
   {
     id: 'raycast',

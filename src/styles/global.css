@@ -60,7 +60,7 @@
 }
 
 @utility link-hover {
-  @apply hover:text-teal-500 dark:hover:text-teal-400;
+  @apply hover:text-teal-700 dark:hover:text-teal-400;
 }
 
 @layer utilities {

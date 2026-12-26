@@ -3,6 +3,9 @@ import '@/styles/global.css'
 
 const preview: Preview = {
   parameters: {
+    // The site uses the App Router: without this, usePathname() ignores nextjs.navigation.pathname.
+    nextjs: { appDirectory: true },
+
     controls: {
       matchers: {
         color: /(background|color)$/i,

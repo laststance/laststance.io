@@ -30,7 +30,7 @@ export default async function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ryota Murakami's personal website (opens in new tab)"
-                className="text-teal-500 hover:text-teal-600 dark:hover:text-teal-400"
+                className="text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
               >
                 Ryota Murakami
               </a>{' '}
