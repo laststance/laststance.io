@@ -22,20 +22,17 @@ async function readField(label) {
 const title = await readField('Title')
 const description = await readField('Description')
 
-const published_at = () => {
-  const date = new Date()
-  const options = { timeZone: 'Asia/Tokyo', hour12: false }
-
-  const localISOTime = new Date(date.toLocaleString(options)).toISOString()
-  return localISOTime.slice(0, 10)
-}
+// en-CA formats a date as YYYY-MM-DD, the shape the frontmatter needs.
+const publishedAt = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Tokyo',
+}).format(new Date())
 
 const mdxTemplate = `import { ArticleLayout } from '@/components/ArticleLayout'
 
 export const article = {
   author: 'Ryota Murakami',
   title: ${JSON.stringify(title)},
-  date: '${published_at()}',
+  date: '${publishedAt}',
   description: ${JSON.stringify(description)},
 }
 

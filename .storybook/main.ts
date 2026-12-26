@@ -22,7 +22,7 @@ const config: StorybookConfig = {
     options: {},
   },
   staticDirs: ['../public'],
-  // tsconfig.json does not include this folder, so Storybook 11 leaves the `@/` imports of preview.tsx unresolved.
+  // tsconfig.json does not include this folder, so Storybook 11 leaves the `@/` imports of preview.ts unresolved.
   viteFinal: (config) =>
     mergeConfig(config, {
       resolve: {
