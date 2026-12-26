@@ -6,6 +6,7 @@ import {
 } from 'react'
 
 import { Mermaid } from '@/components/Mermaid'
+import { Playground } from '@/components/Playground/Playground'
 
 /**
  * Props that MDX hands to a `<pre>` block. The single child is always the
@@ -69,6 +70,7 @@ function ResponsiveTable({ className, ...props }: TableProps): ReactElement {
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     ...components,
+    Playground,
     pre: (props: PreProps) => {
       const child = props.children
       if (isCodeElement(child)) {

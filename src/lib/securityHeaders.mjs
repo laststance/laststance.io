@@ -44,7 +44,12 @@ function buildContentSecurityPolicy({ isDevelopment, isPreview }) {
       ...development('http://localhost:*', 'ws:'),
       ...toolbar('https://vercel.live', 'wss://ws-us3.pusher.com'),
     ],
-    'frame-src': ['https://www.youtube.com', ...toolbar('https://vercel.live')],
+    'frame-src': [
+      'https://www.youtube.com',
+      // Playground runs the reader's code in a frame there.
+      'https://*.codesandbox.io',
+      ...toolbar('https://vercel.live'),
+    ],
     // Sentry Replay compresses in a blob: worker; Safari 15.4 and older read child-src.
     'worker-src': ["'self'", 'blob:'],
     'child-src': ["'self'", 'blob:'],
