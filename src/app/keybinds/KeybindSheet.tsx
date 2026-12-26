@@ -59,10 +59,10 @@ function KeybindTable({
  *
  * @example
  * ```tsx
- * <KeybindsClient groups={KEYBIND_GROUPS} />
+ * <KeybindSheet groups={KEYBIND_GROUPS} />
  * ```
  */
-export default function KeybindsClient({
+export default function KeybindSheet({
   groups,
 }: {
   groups: readonly KeybindGroup[]
