@@ -246,7 +246,7 @@ Default element derived from `variant` (e.g. `h1` → `<h1>`, `body` → `<p>`, 
 
 All motion uses [`motion/react`](https://motion.dev/) (formerly Framer Motion).
 
-**Source of truth**: `src/components/ProjectListItem.tsx` (canonical pattern).
+**Source of truth**: this section. No list animates today; the only current use is `src/components/StepFigure/`, which moves pieces between steps and stops under reduced motion.
 
 ### Entrance — staggered fade-up
 

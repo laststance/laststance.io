@@ -146,7 +146,7 @@ This project follows these Next.js App Router patterns:
 
 ## Development Process
 
-1. Use the appropriate Node.js version (22.x)
+1. Use the Node.js version in `.node-version` (26.x)
 2. Install dependencies with `pnpm install`
 3. Run the development server with `pnpm dev`
 4. Run type checking in watch mode with `pnpm typecheck:watch`
@@ -188,12 +188,12 @@ The project follows a standard Next.js App Router structure:
 
 ## Technology Stack & Key Dependencies
 
-- **Framework**: Next.js 15 with App Router and Turbopack
+- **Framework**: Next.js 16 with App Router (Turbopack in `pnpm dev`, webpack in `pnpm build`)
 - **Language**: TypeScript with strict mode enabled
 - **Styling**: Tailwind CSS v4 with custom design system
 - **Content**: MDX for articles with Prism syntax highlighting
 - **Testing**: Vitest (unit), Playwright (E2E), Storybook (components)
-- **Package Manager**: pnpm with Volta for Node.js version management
+- **Package Manager**: pnpm
 - **UI Library**: Radix UI primitives with custom shadcn-style components
 - **Icons**: Lucide React icons
 - **Theme**: next-themes for dark/light mode with system preference detection
@@ -210,15 +210,15 @@ The project follows a standard Next.js App Router structure:
 
 ### Article/Content System
 
-- **Structure**: Articles in `src/app/articles/[year]/[slug]/page.mdx` with frontmatter metadata
+- **Structure**: Each article is a folder `src/app/articles/<slug>/` with `content.mdx` (the body) and `page.tsx` (the route)
 - **Generation**: Use `pnpm gen` to create new articles with proper template and JST timezone
-- **Loading**: Dynamic imports via `src/lib/articles.ts` with glob pattern matching
-- **Metadata**: Export `article` object and `metadata` for SEO in each MDX file
+- **Listing**: `src/lib/articles.ts` reads `src/lib/articles-manifest.ts`, which `pnpm gen:manifest` generates (also run before `dev` and `build`)
+- **Metadata**: `content.mdx` exports the `article` object; `page.tsx` exports `metadata = getArticleMetadata(article)`
 
 ### Environment & Configuration
 
-- **Required Variables**: `NEXT_PUBLIC_SITE_URL`, `PERSONAL_ACCESS_TOKEN` (GitHub API)
-- **Node Version**: 22.x managed by Volta
+- **Optional Variables**: `NEXT_PUBLIC_SITE_URL`, `REVALIDATE_SECRET` (see `src/env.mjs`)
+- **Node Version**: 26.x, set in `.node-version`
 - **Path Aliases**: `@/*` maps to `./src/*` for clean imports
 
 ## Development Workflows
@@ -230,10 +230,8 @@ The project follows a standard Next.js App Router structure:
 - **Build Requirement**: Always run `pnpm build` before `pnpm playwright` (uses production server)
 - **Visual Testing**: Argos CI integration for visual regression testing
 
-### GitHub Integration
+### CI
 
-- **API Access**: Octokit for GitHub API calls with rate limiting considerations
-- **Personal Access Token**: Required for GitHub API integration
 - **CI/CD**: GitHub Actions for build, lint, typecheck, and cross-device E2E tests
 
 ### Code Quality Pipeline
@@ -293,4 +291,3 @@ export const article = {
 - **Force Interactions**: Use `{ force: true }` for all Playwright click actions
 - **TypeScript Paths**: Always use `@/*` aliases, never relative paths like `../../../`
 - **Client Components**: Only use when browser APIs or interactivity are required
-- **GitHub API**: Handle rate limits and implement caching for external data

@@ -1,6 +1,6 @@
-[![Build](https://github.com/ryota-murakami/laststance.io/actions/workflows/build.yml/badge.svg)](https://github.com/ryota-murakami/laststance.io/actions/workflows/build.yml)
-[![Typecheck](https://github.com/ryota-murakami/laststance.io/actions/workflows/typecheck.yml/badge.svg)](https://github.com/ryota-murakami/laststance.io/actions/workflows/typecheck.yml)
-[![Lint](https://github.com/ryota-murakami/laststance.io/actions/workflows/lint.yml/badge.svg)](https://github.com/ryota-murakami/laststance.io/actions/workflows/lint.yml)
+[![Build](https://github.com/laststance/laststance.io/actions/workflows/build.yml/badge.svg)](https://github.com/laststance/laststance.io/actions/workflows/build.yml)
+[![Typecheck](https://github.com/laststance/laststance.io/actions/workflows/typecheck.yml/badge.svg)](https://github.com/laststance/laststance.io/actions/workflows/typecheck.yml)
+[![Lint](https://github.com/laststance/laststance.io/actions/workflows/lint.yml/badge.svg)](https://github.com/laststance/laststance.io/actions/workflows/lint.yml)
 [![Chrome E2E Tests](https://github.com/laststance/laststance.io/actions/workflows/playwright-chrome.yml/badge.svg)](https://github.com/laststance/laststance.io/actions/workflows/playwright-chrome.yml)
 [![iPad Pro 11 E2E Tests](https://github.com/laststance/laststance.io/actions/workflows/playwright-iPad-Pro-11.yml/badge.svg)](https://github.com/laststance/laststance.io/actions/workflows/playwright-iPad-Pro-11.yml)
 [![iPhone 14 E2E Tests](https://github.com/laststance/laststance.io/actions/workflows/playwright-iPhone-14.yml/badge.svg)](https://github.com/laststance/laststance.io/actions/workflows/playwright-iPhone-14.yml)
@@ -12,7 +12,7 @@ The [Laststance.io](https://www.laststance.io/) website built using [Tailwind UI
 
 ## Getting started
 
-First, [Node@22.x.x](https://nodejs.org/en) required and install the dependencies with [pnpm](https://pnpm.io/installation):
+First, install [Node.js](https://nodejs.org/en) 26 (the exact version is in `.node-version`). Then install the dependencies with [pnpm](https://pnpm.io/installation):
 
 ```bash
 pnpm install
@@ -30,7 +30,7 @@ Next, run the development server:
 pnpm dev
 ```
 
-Finally, open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
+Finally, open [http://localhost:3939](http://localhost:3939) in your browser to view the website.
 
 ## Local build credentials with 1Password
 
