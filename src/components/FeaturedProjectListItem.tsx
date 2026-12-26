@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { useTranslations } from 'next-intl'
 
 import { type FeaturedProject } from '@/lib/projects'
 
@@ -13,15 +12,12 @@ type FeaturedProjectListItemProps = FeaturedProject
  * <FeaturedProjectListItem {...project} />
  */
 export function FeaturedProjectListItem({
-  id,
   name,
+  description,
   category,
   href,
   logo,
 }: FeaturedProjectListItemProps) {
-  const common = useTranslations('Common')
-  const t = useTranslations('pages.projects')
-  const categoryLabel = t(`categories.${category}`)
   return (
     <article className="border-b border-zinc-200 dark:border-zinc-800">
       <Link
@@ -36,12 +32,12 @@ export function FeaturedProjectListItem({
             {name}
           </h2>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
-            {t(`items.${id}`)}
+            {description}
           </p>
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-            {categoryLabel}
+            {category}
           </p>
-          <span className="sr-only">{common('newTabHint')}</span>
+          <span className="sr-only">(opens in new tab)</span>
         </div>
         <span
           aria-hidden="true"

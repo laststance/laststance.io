@@ -1,7 +1,5 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-
 import { CellGrid, type CellGridProps, type CellRun } from './CellGrid'
 import { CodeBlock, type CodePart, type FigureProps } from './parts'
 import { StepPlayer } from './StepPlayer'
@@ -75,12 +73,11 @@ const SCENES: ReadScene[] = [
  * by row into text; with `--format ansi` colour and bold arrive as escape
  * codes; the cursor never arrives. Output strings are the recorded ones.
  *
- * @param props - Heading and seven captions from the article edition.
+ * @param props - Heading and seven captions from the article.
  * @example
  * <ReadFigure title="…" captions={sevenSentences} />
  */
 export function ReadFigure({ title, captions }: FigureProps) {
-  const t = useTranslations('StepFigure')
   return (
     <StepPlayer
       title={title}
@@ -104,7 +101,7 @@ export function ReadFigure({ title, captions }: FigureProps) {
             {scene.output ? (
               <CodeBlock
                 parts={scene.output}
-                label={t('textOut')}
+                label="text out"
                 dim={scene.outputDim}
               />
             ) : null}

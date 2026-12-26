@@ -1,7 +1,5 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-
 import {
   CodeBlock,
   FlowBox,
@@ -77,12 +75,11 @@ const SCENES: SocketScene[] = [
  * answer line comes back. The two JSON lines are the real ones from the
  * recorded run, not placeholders.
  *
- * @param props - Heading and six captions from the article edition.
+ * @param props - Heading and six captions from the article.
  * @example
  * <SocketFigure title="…" captions={sixSentences} />
  */
 export function SocketFigure({ title, captions }: FigureProps) {
-  const t = useTranslations('StepFigure')
   return (
     <StepPlayer
       title={title}
@@ -91,10 +88,7 @@ export function SocketFigure({ title, captions }: FigureProps) {
         const scene = SCENES[step]
         return (
           <div className="mx-auto max-w-xl">
-            <FlowBox
-              title={t('scriptLabel')}
-              active={scene.active === 'script'}
-            >
+            <FlowBox title="Your script" active={scene.active === 'script'}>
               {scene.request ? (
                 <CodeBlock parts={scene.request} />
               ) : (
@@ -112,7 +106,7 @@ export function SocketFigure({ title, captions }: FigureProps) {
               </div>
             )}
             <FlowBox
-              title={`${t('serverLabel')} · ~/.config/herdr/sessions/blog-herdr-demo/herdr.sock`}
+              title="herdr server · ~/.config/herdr/sessions/blog-herdr-demo/herdr.sock"
               active={scene.active === 'server' || scene.active === 'socket'}
             >
               {scene.response ? (

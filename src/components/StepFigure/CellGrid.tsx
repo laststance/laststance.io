@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { useTranslations } from 'next-intl'
 
 /** Width of one terminal cell in SVG user units. */
 const CELL_W = 26
@@ -85,7 +84,6 @@ export function CellGrid({
   compact = false,
   reduceMotion,
 }: CellGridProps) {
-  const t = useTranslations('StepFigure')
   const width = GUTTER_X + cols * CELL_W + 4
   const height = GUTTER_Y + rows * CELL_H + 4
   const duration = reduceMotion ? 0 : 0.25
@@ -95,10 +93,10 @@ export function CellGrid({
     <svg
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label={`${t('gridLabel', { cols: String(cols), rows: String(rows) })}${
+      aria-label={`Terminal screen grid, ${cols} columns by ${rows} rows, ${
         cursor
-          ? `, ${t('cursorAt', { row: String(cursor.row), col: String(cursor.col) })}`
-          : `, ${t('cursorHidden')}`
+          ? `cursor at row ${cursor.row}, column ${cursor.col}`
+          : 'cursor not shown'
       }`}
       className={`mx-auto block h-auto w-full ${maxWidthClass} text-zinc-900 dark:text-zinc-100`}
     >

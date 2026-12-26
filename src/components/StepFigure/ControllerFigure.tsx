@@ -1,7 +1,5 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-
 import { CodeBlock, FlowBox, type CodePart, type FigureProps } from './parts'
 import { StepPlayer } from './StepPlayer'
 
@@ -78,20 +76,13 @@ const SCENES: ControllerScene[] = [
  * a second is refused unless it passes `--takeover`, which closes the first.
  * The JSON lines are the ones printed by the recorded run.
  *
- * @param props - Heading and nine captions from the article edition.
+ * @param props - Heading and nine captions from the article.
  * @example
  * <ControllerFigure title="…" captions={nineSentences} />
  */
 export function ControllerFigure({ title, captions }: FigureProps) {
-  const t = useTranslations('StepFigure')
   const badge = (state: ClientState): string | undefined =>
-    state === 'controller'
-      ? t('controller')
-      : state === 'refused'
-        ? t('refused')
-        : state === 'closed'
-          ? t('closed')
-          : undefined
+    state === 'idle' ? undefined : state
   return (
     <StepPlayer
       title={title}
@@ -102,7 +93,7 @@ export function ControllerFigure({ title, captions }: FigureProps) {
           <div className="mx-auto grid max-w-xl gap-2">
             <div className="grid grid-cols-2 gap-2">
               <FlowBox
-                title={t('clientA')}
+                title="Client A"
                 active={s.a === 'controller'}
                 dim={s.a === 'closed'}
                 badge={badge(s.a)}
@@ -112,7 +103,7 @@ export function ControllerFigure({ title, captions }: FigureProps) {
                 </p>
               </FlowBox>
               <FlowBox
-                title={t('clientB')}
+                title="Client B"
                 active={s.b === 'controller'}
                 dim={s.b === 'refused'}
                 badge={badge(s.b)}
@@ -131,7 +122,7 @@ export function ControllerFigure({ title, captions }: FigureProps) {
             ) : (
               <CodeBlock label="" parts={[{ t: '·' }]} dim />
             )}
-            <FlowBox title={`${t('terminalLabel')} w1:p1`}>
+            <FlowBox title="Terminal w1:p1">
               <p className="min-h-5 font-mono text-sm text-zinc-900 dark:text-zinc-100">
                 $ cat{' '}
                 <span className="text-teal-700 dark:text-teal-300">
