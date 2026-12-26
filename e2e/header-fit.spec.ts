@@ -59,6 +59,7 @@ for (const width of widths) {
     for (const path of pages) {
       // Act
       await page.goto(path)
+      await expect(page.locator('header').first()).toBeVisible()
       await page.evaluate(async () => document.fonts.ready)
 
       // Assert
