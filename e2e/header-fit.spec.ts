@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const widths = [320, 375, 640, 768, 1024, 1440]
 const pages = ['/', '/about']
@@ -65,5 +65,31 @@ for (const width of widths) {
       // Assert
       expect(await headerOverflow(page), path).toEqual([])
     }
+  })
+}
+
+for (const { width, visible, hidden } of [
+  { width: 767, visible: 'Menu button', hidden: 'nav links' },
+  { width: 768, visible: 'nav links', hidden: 'Menu button' },
+]) {
+  test(`shows the ${visible} and not the ${hidden} at ${width}px`, async ({
+    page,
+  }) => {
+    // Arrange
+    await page.setViewportSize({ width, height: 800 })
+    const header = page.locator('header').first()
+    const controls: Record<string, Locator> = {
+      'Menu button': header.getByRole('button', {
+        name: 'Toggle mobile navigation menu',
+      }),
+      'nav links': header.getByRole('link', { name: 'Articles' }),
+    }
+
+    // Act
+    await page.goto('/about')
+
+    // Assert
+    await expect(controls[visible]).toBeVisible()
+    await expect(controls[hidden]).toBeHidden()
   })
 }

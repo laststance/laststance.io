@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, test } from 'vitest'
 
 import { KEYBIND_GROUPS } from './keybinds'
@@ -40,5 +40,18 @@ describe('keybinds cheat sheet', () => {
       'href',
       '#move-cursor',
     )
+  })
+
+  test('shows each shortcut next to its action, one key cap per key', () => {
+    // Arrange
+    render(<KeybindsClient groups={KEYBIND_GROUPS} />)
+    const chromeTable = screen.getByRole('table', { name: 'Chrome shortcuts' })
+
+    // Act
+    const row = within(chromeTable).getByRole('row', { name: /Duplicate tab/ })
+
+    // Assert
+    expect(within(row).getByLabelText('Keyboard key: CMD')).toBeVisible()
+    expect(within(row).getByLabelText('Keyboard key: D')).toBeVisible()
   })
 })
