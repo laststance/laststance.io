@@ -47,3 +47,37 @@ There are several variations of attribute selectors that provide more specific t
 - **`[attribute^="value"]`**: Matches elements whose attribute value begins with the specified string.
 - **`[attribute$="value"]`**: Selects elements whose attribute value ends with the specified string.
 - **`[attribute*="value"]`**: Matches elements whose attribute value contains the specified substring anywhere within it.
+
+### Try it
+
+Change the selector on the first line, for example to `[popover="manual"]` or `[popover^="man"]`, and see which boxes match.
+
+<Playground title="Attribute selectors" template="static">
+
+```css
+[popover] {
+  border: 1px solid blue;
+  padding: 10px;
+}
+
+/* Shows the popovers without opening them and removes their default border.
+   :where() has no specificity, so the rule above always wins. */
+:where(.box) {
+  display: block;
+  position: static;
+  margin: 8px;
+  border: 0;
+  padding: 0;
+}
+```
+
+```html
+<link rel="stylesheet" href="styles.css" />
+
+<div class="box" popover="auto">popover="auto"</div>
+<div class="box" popover="manual">popover="manual"</div>
+<div class="box" popover>popover</div>
+<div class="box">no attribute</div>
+```
+
+</Playground>

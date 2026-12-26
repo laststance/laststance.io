@@ -39,6 +39,11 @@ export default function Privacy() {
               your browser version, the page URL, and your IP address.
             </Paragraph>
             <Paragraph>
+              Some articles show a YouTube video, or run example code in a frame
+              from CodeSandbox. Your browser loads those from their servers, so
+              they can see your IP address.
+            </Paragraph>
+            <Paragraph>
               I do not sell this data, and I do not use it for advertising.
             </Paragraph>
           </div>

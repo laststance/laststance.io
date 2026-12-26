@@ -7,7 +7,7 @@ import {
   useSandpack,
 } from '@codesandbox/sandpack-react'
 import { useTheme } from 'next-themes'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 
 import type { PlaygroundTemplate } from './PlaygroundFrame'
 import { playgroundThemes } from './playgroundThemes'
@@ -34,12 +34,14 @@ export default function PlaygroundEditor({
 }: PlaygroundEditorProps): React.JSX.Element {
   const { resolvedTheme } = useTheme()
   const paths = Object.keys(files)
+  // Sandpack throws the reader's edits away when this object changes, so a theme switch must not recreate it.
+  const customSetup = useMemo(() => ({ dependencies }), [dependencies])
 
   return (
     <SandpackProvider
       files={files}
       template={template}
-      customSetup={{ dependencies }}
+      customSetup={customSetup}
       theme={playgroundThemes[resolvedTheme === 'dark' ? 'dark' : 'light']}
       options={{
         visibleFiles: paths,

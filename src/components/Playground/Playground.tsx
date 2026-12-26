@@ -3,12 +3,12 @@ import { Children, isValidElement, type ReactNode } from 'react'
 import { PlaygroundFrame, type PlaygroundTemplate } from './PlaygroundFrame'
 
 /** Where each kind of code block goes. Both templates load `/styles.css` themselves or through a link. */
-const PATH_BY_LANGUAGE: Record<string, string> = {
-  css: '/styles.css',
-  html: '/index.html',
-  js: '/App.js',
-  jsx: '/App.js',
-}
+const PATH_BY_LANGUAGE = new Map([
+  ['css', '/styles.css'],
+  ['html', '/index.html'],
+  ['js', '/App.js'],
+  ['jsx', '/App.js'],
+])
 
 interface PlaygroundProps {
   /** Names the example, above the code and for screen readers. */
@@ -80,10 +80,10 @@ function readCodeBlocks(
       continue
     }
     const language = /language-(\w+)/.exec(code.props.className ?? '')?.[1]
-    const path = language && PATH_BY_LANGUAGE[language]
+    const path = PATH_BY_LANGUAGE.get(language ?? '')
     if (!path) {
       throw new Error(
-        `Playground "${title}": use a ${Object.keys(PATH_BY_LANGUAGE).join(', ')} code block, not "${language ?? 'plain'}".`,
+        `Playground "${title}": use a ${[...PATH_BY_LANGUAGE.keys()].join(', ')} code block, not "${language ?? 'plain'}".`,
       )
     }
     if (path in files) {

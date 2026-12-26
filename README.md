@@ -59,6 +59,27 @@ Enter the title and description. The generator creates `content.mdx` and
 `page.tsx` under `src/app/articles/<slug>/`, dated today in JST. Write the body
 in `content.mdx`. Run `pnpm gen:manifest` after editing the article metadata.
 
+### Code readers can edit
+
+Wrap normal code blocks in `<Playground>`. No import is needed.
+
+````mdx
+<Playground title="A counter" dependencies={{ clsx: '2.1.1' }}>
+
+```jsx
+export default function App() {
+  return <p>Edit me</p>
+}
+```
+
+</Playground>
+````
+
+- A `jsx` block runs as a React 19 app and may import the npm packages in `dependencies`. Add a `css` block to style it.
+- `template="static"` shows an `html` block instead. Link the `css` block with `<link rel="stylesheet" href="styles.css" />`.
+- Use one block per language. A wrong block stops the build with a message.
+- The code runs on codesandbox.io through [Sandpack](https://sandpack.codesandbox.io/). Without JavaScript, readers see the plain code.
+
 ## Design Language
 
 The visual system — color tokens, typography scale, spacing grid, motion patterns, and editorial voice — is documented in [DESIGN.md](./DESIGN.md). It surfaces decisions already baked into `src/lib/design-tokens.ts` and the component primitives in `src/components/ui/primitives/`.
