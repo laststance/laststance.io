@@ -21,7 +21,6 @@ jobs:
       - run: |
           {
             echo "NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }}"
-            echo "PERSONAL_ACCESS_TOKEN=${{ secrets.PERSONAL_ACCESS_TOKEN }}"
             echo "ARGOS_TOKEN=${{ secrets.ARGOS_TOKEN }}"
           } >> .env
       - name: Build Next
