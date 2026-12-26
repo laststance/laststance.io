@@ -9,20 +9,14 @@ import {
 import { useTheme } from 'next-themes'
 import { useEffect, useMemo } from 'react'
 
-import type { PlaygroundTemplate } from './PlaygroundFrame'
+import type { PlaygroundEditorProps } from './PlaygroundFrame'
 import { playgroundThemes } from './playgroundThemes'
-
-interface PlaygroundEditorProps {
-  files: Record<string, string>
-  template: PlaygroundTemplate
-  dependencies?: Record<string, string>
-}
 
 /**
  * The Sandpack half of {@link Playground}: code editor on top, live result below.
  *
  * A separate file so its download starts only when a reader scrolls near a
- * playground. Default export because `lazy()` needs one.
+ * playground.
  *
  * @example
  * <PlaygroundEditor template="react" files={{ '/App.js': '…' }} />

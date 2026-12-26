@@ -103,6 +103,29 @@ test('switching the theme keeps what the reader typed', async ({ page }) => {
   await expect(editor).toContainText('// edited')
 })
 
+test('the article and its code stay when the editor cannot be downloaded', async ({
+  page,
+}) => {
+  // Arrange
+  await page.goto('/articles/CSS-attribute-selector')
+  await page.waitForLoadState('networkidle')
+  await page.route('**/_next/static/**', async (route) => route.abort())
+  const playground = page.getByRole('figure', { name: 'Attribute selectors' })
+
+  // Act
+  const failedDownload = page.waitForEvent('requestfailed')
+  await playground.scrollIntoViewIfNeeded()
+  await failedDownload
+  // An error page would replace the article a moment after the failure.
+  await page.waitForTimeout(1000)
+
+  // Assert
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'CSS attribute selector' }),
+  ).toBeAttached()
+  await expect(playground).toContainText('border: 1px solid blue')
+})
+
 test('an article without a playground does not download the editor', async ({
   page,
 }) => {
