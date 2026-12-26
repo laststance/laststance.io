@@ -3,6 +3,7 @@
 ## Project Structure & Module Organization
 
 - Pages live under `src/app`. The site is English only: write UI copy inline in the component that shows it.
+- `src/lib/securityHeaders.mjs` holds the Content-Security-Policy. An article that embeds a new site (iframe, script, fetch) needs its origin there, or the browser blocks it.
 - `src/components` contains reusable components grouped by feature (e.g., `Header`, `Spacer`), while `src/lib` and `src/hooks` contain shared utilities and hooks.
 - Page content (MDX, images) lives in `src/images`, `public`, and `typography.js`; keep them aligned when adding visuals.
 - Integration helpers and blog tooling live in `scripts/`; end-to-end specs live in `e2e/`, and unit tests sit beside their source as `*.test.ts[x]`.
