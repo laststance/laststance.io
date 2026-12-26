@@ -51,8 +51,9 @@ export default function PlaygroundEditor({
         // RunOnce starts it instead.
         autorun: false,
       }}
-      // 44px tabs, the smallest comfortable tap target.
-      className="h-full [--sp-layout-headerHeight:44px]"
+      // 44px tabs, the smallest comfortable tap target. `!` because Sandpack's CSS is
+      // outside the cascade layers and beats every normal utility class.
+      className="h-full! [--sp-layout-headerHeight:44px]!"
     >
       <RunOnce />
       <div className="flex h-full flex-col">

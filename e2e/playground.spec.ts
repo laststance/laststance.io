@@ -61,6 +61,28 @@ test('Reset brings the original code back after an edit', async ({ page }) => {
   await expect(editor).toContainText('faker.seed(123)')
 })
 
+test('the result stays at the bottom when a shorter file is opened, and tabs are 44px tall', async ({
+  page,
+}) => {
+  // Arrange
+  await stubCodeSandbox(page)
+  await page.goto('/articles/CSS-attribute-selector')
+  const playground = page.getByRole('figure', { name: 'Attribute selectors' })
+  await playground.scrollIntoViewIfNeeded()
+  const shorterFile = playground.getByRole('tab', { name: 'index.html' })
+  const result = playground.locator('iframe')
+  await expect(result).toBeVisible()
+  const topBefore = (await result.boundingBox())?.y
+
+  // Act
+  await shorterFile.click()
+  await expect(playground.locator('.cm-content')).toContainText('no attribute')
+
+  // Assert
+  expect((await result.boundingBox())?.y).toBe(topBefore)
+  expect((await shorterFile.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+})
+
 test('switching the theme keeps what the reader typed', async ({ page }) => {
   // Arrange
   await stubCodeSandbox(page)
