@@ -1,6 +1,5 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
 import {
   type KeyboardEvent,
   type ReactNode,
@@ -43,7 +42,7 @@ export function renderInlineCode(text: string): ReactNode[] {
 export interface StepPlayerProps {
   /** Accessible name and visible heading of the figure. */
   title: string
-  /** One sentence per step, taken from the article edition that embeds the figure. */
+  /** One sentence per step, taken from the article that embeds the figure. */
   captions: string[]
   /** Draws the scene for the step that is currently shown. */
   renderStage: (step: number, reduceMotion: boolean) => ReactNode
@@ -56,7 +55,7 @@ export interface StepPlayerProps {
  * Why it exists: each mechanism is explained by letting the reader advance one
  * small change at a time. Nothing moves on its own unless the reader presses
  * Play, which also hides when the visitor asks for reduced motion.
- * Triggered when an MDX edition renders one of the figure components; the
+ * Triggered when an MDX article renders one of the figure components; the
  * arrow keys work whenever the figure has focus.
  *
  * @param props - See {@link StepPlayerProps}.
@@ -65,7 +64,6 @@ export interface StepPlayerProps {
  * <StepPlayer title="Grid" captions={['A', 'B']} renderStage={(s) => <p>{s}</p>} />
  */
 export function StepPlayer({ title, captions, renderStage }: StepPlayerProps) {
-  const t = useTranslations('StepFigure')
   const reduceMotion = usePrefersReducedMotion()
   const headingId = useId()
   const [step, setStep] = useState(0)
@@ -179,7 +177,7 @@ export function StepPlayer({ title, captions, renderStage }: StepPlayerProps) {
             go(step - 1)
           }}
         >
-          {t('back')}
+          Back
         </button>
         {step < last ? (
           <button
@@ -191,7 +189,7 @@ export function StepPlayer({ title, captions, renderStage }: StepPlayerProps) {
               go(step + 1)
             }}
           >
-            {t('next')}
+            Next
           </button>
         ) : (
           <button
@@ -203,7 +201,7 @@ export function StepPlayer({ title, captions, renderStage }: StepPlayerProps) {
               go(0)
             }}
           >
-            {t('restart')}
+            Restart
           </button>
         )}
         {!reduceMotion && step < last ? (
@@ -214,14 +212,11 @@ export function StepPlayer({ title, captions, renderStage }: StepPlayerProps) {
             aria-pressed={playing}
             onClick={() => setPlaying((value) => !value)}
           >
-            {playing ? t('pause') : t('play')}
+            {playing ? 'Pause' : 'Play'}
           </button>
         ) : null}
         <span className="ml-auto text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
-          {t('stepOf', {
-            current: String(step + 1),
-            total: String(captions.length),
-          })}
+          Step {step + 1} of {captions.length}
         </span>
       </div>
     </figure>

@@ -28,9 +28,9 @@ const SCENES: GridScene[] = [
  *
  * A program writes `h`, `i`, a newline and a wide character; the reader sees
  * the cursor move each time. Used in the "What is a terminal screen" section
- * of the herdr article (both editions).
+ * of the herdr article.
  *
- * @param props - Heading and nine captions from the article edition.
+ * @param props - Heading and nine captions from the article.
  * @example
  * <ScreenGridFigure title="…" captions={nineSentences} />
  */

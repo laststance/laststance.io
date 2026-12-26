@@ -1,5 +1,4 @@
 import { type StaticImageData } from 'next/image'
-import type { Messages } from 'next-intl'
 
 import chromeLogo from '@/images/logos/icons8-chrome-48.png'
 import electronLogo from '@/images/logos/icons8-electron-48.png'
@@ -18,33 +17,23 @@ import vscodeLogo from '@/images/logos/icons8-vscode-48.png'
  * Author-decided status metadata for featured projects.
  * Fixed 5 values — see DESIGN.md §7 (Status Label Vocabulary).
  *
- * - `Active`     — pixel 単位で改善中 (the one project receiving daily polish)
- * - `Daily tool` — 今も毎日触ってる (battle-tested, used in author's own workflow)
- * - `Experiment` — 証明系の思想実験 (proving an idea, may pivot or stop)
- * - `Maintained` — bugfix のみ受ける (stable, no new features planned)
- * - `Paused`     — 一時停止 (deliberately on hold, not deprecated)
+ * - `Active`     — the one project receiving daily polish
+ * - `Daily tool` — battle-tested, used in author's own workflow
+ * - `Experiment` — proving an idea, may pivot or stop
+ * - `Maintained` — stable, bug fixes only, no new features planned
+ * - `Paused`     — deliberately on hold, not deprecated
  */
 export type ProjectStatus =
   'Active' | 'Daily tool' | 'Experiment' | 'Maintained' | 'Paused'
 
-type ProjectMessages = Messages['pages']['projects']
-
-export type ProjectId = keyof ProjectMessages['items']
-
-export type ProjectCategory = keyof ProjectMessages['categories']
-
 /**
  * Project metadata shared by the full list and Home selections.
  * No status label (Archive projects are intentionally label-less per design).
- *
- * The description and category label are translated, so they live in the catalog
- * under `id` and `category`. `name` is shown verbatim in every language and also
- * identifies the project (React key, {@link PROJECT_DISPLAY} hidden names, tests).
  */
 export type ArchiveProject = {
-  id: ProjectId
   name: string
-  category: ProjectCategory
+  description: string
+  category: string
   href: string
   logo: StaticImageData
 }
@@ -65,65 +54,73 @@ export type FeaturedProject = ArchiveProject & {
  */
 export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
-    id: 'skillsDesktop',
     name: 'Skills Desktop',
-    category: 'desktopApp',
+    description:
+      'Visualize installed Skills and symlink status across AI agents. GUI for managing skills with 21 AI agents support and 26 themes.',
+    category: 'Desktop App',
     href: 'https://skills-desktop.vercel.app/',
     logo: electronLogo,
     status: 'Active',
   },
   {
-    id: 'goToDefinitionForJsdoc',
     name: 'Go To Definition for JSDoc',
-    category: 'vscodeExtension',
+    description:
+      'Jump from JSDoc {@link SymbolName} references to TypeScript workspace symbols without adding throwaway imports for navigation.',
+    category: 'VS Code Extension',
     href: 'https://github.com/laststance/go-to-definition-for-jsdoc',
     logo: vscodeLogo,
     status: 'Active',
   },
   {
-    id: 'tailwindcssCanonicalClasses',
     name: 'Tailwind CSS Canonical Classes',
-    category: 'npmPackage',
+    description:
+      'Automatically convert non-canonical Tailwind CSS v4 classes to their canonical equivalents. Prettier plugin, CLI, and core library.',
+    category: 'NPM Package',
     href: 'https://github.com/laststance/tailwindcss-canonical-classes-monrepo',
     logo: tailwindLogo,
     status: 'Active',
   },
   {
-    id: 'reduxStorageMiddleware',
     name: '@laststance/redux-storage-middleware',
-    category: 'npmPackage',
+    description:
+      'SSR-safe Redux Toolkit middleware for localStorage persistence with selective slice hydration and performance optimization.',
+    category: 'NPM Package',
     href: 'https://github.com/laststance/redux-strorage-middeware',
     logo: reduxLogo,
     status: 'Maintained',
   },
   {
-    id: 'gitbox',
     name: 'GitBox',
-    category: 'webApp',
+    description:
+      'A web application for managing GitHub repositories in Kanban board format. Organize your repos visually and boost productivity.',
+    category: 'Web App',
     href: 'https://gitbox-laststance.vercel.app/',
     logo: git,
     status: 'Daily tool',
   },
   {
-    id: 'reactLightbox',
     name: 'react-lightbox',
-    category: 'reactLibrary',
+    description:
+      'A flexible and accessible React lightbox component for displaying images with keyboard navigation and touch support.',
+    category: 'React Library',
     href: 'https://github.com/laststance/react-lightbox',
     logo: reactLogo,
     status: 'Maintained',
   },
   {
-    id: 'reactFlowScrollbar',
     name: 'react-flow-scrollbar',
-    category: 'reactLibrary',
+    description:
+      'Viewport-synced custom scrollbars and zoom-aware bounded panning for React Flow / @xyflow/react v12.',
+    category: 'React Library',
     href: 'https://github.com/laststance/react-flow-scrollbar',
     logo: reactLogo,
     status: 'Active',
   },
   {
-    id: 'eslintConfigTsPrefixer',
     name: 'eslint-config-ts-prefixer',
-    category: 'npmPackage',
+    description:
+      'Opinionated ESLint config with meaningful runtime rules and beautiful formatters.',
+    category: 'NPM Package',
     href: 'https://github.com/laststance/eslint-config-ts-prefixer',
     logo: npmLogo,
     status: 'Active',
@@ -136,100 +133,113 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
  */
 export const ARCHIVE_PROJECTS: readonly ArchiveProject[] = [
   {
-    id: 'reactNextEslintPlugin',
     name: '@laststance/react-next-eslint-plugin',
-    category: 'npmPackage',
+    description:
+      'A collection of ESLint plugins for React and Next.js. Enforce best practices automatically.',
+    category: 'NPM Package',
     href: 'https://github.com/laststance/react-next-eslint-plugin',
     logo: npmLogo,
   },
   {
-    id: 'cleanUrl',
     name: 'Clean URL',
-    category: 'chromeExtension',
+    description:
+      'Remove tracking parameters from URLs automatically, protecting your privacy while browsing.',
+    category: 'Chrome Extension',
     href: 'https://chromewebstore.google.com/detail/clean-url/konddpmmdjghlicegcfdjehalocbkmpl',
     logo: chromeLogo,
   },
   {
-    id: 'coffeeTimer',
     name: 'Coffee Timer',
-    category: 'webApp',
+    description:
+      'Simple timer PWA for coffee breaks with push notifications and customizable sounds.',
+    category: 'Web App',
     href: 'https://github.com/laststance/coffee-timer',
     logo: nextLogo,
   },
   {
-    id: 'createReactAppVite',
     name: 'Create React App Vite',
-    category: 'template',
+    description:
+      'Simple CRA-style Vite template. Familiar structure, modern tooling.',
+    category: 'Template',
     href: 'https://github.com/laststance/create-react-app-vite',
     logo: viteLogo,
   },
   {
-    id: 'doINeedUmbrella',
     name: 'do-i-need-umbrella',
-    category: 'webApp',
+    description:
+      'Weather-based decision helper. Simple answer to a daily question.',
+    category: 'Web App',
     href: 'https://github.com/laststance/do-i-need-an-umbrella',
     logo: reactLogo,
   },
   {
-    id: 'dotfiles',
     name: 'dotfiles',
-    category: 'developerTool',
+    description:
+      'Personal Mac OS X setup manual. Reproducible development environment.',
+    category: 'Developer Tool',
     href: 'https://github.com/ryota-murakami/dotfiles',
     logo: shellLogo,
   },
   {
-    id: 'gitCommitGpt',
     name: 'git-commit-gpt',
-    category: 'npmPackage',
+    description:
+      "AI-powered Git extension that generates commit messages using OpenAI's GPT models.",
+    category: 'NPM Package',
     href: 'https://github.com/laststance/git-commit-gpt',
     logo: npmLogo,
   },
   {
-    id: 'nextMswIntegration',
     name: 'next-msw-integration',
-    category: 'template',
+    description:
+      'Next.js 16 + MSW integration demo. Mock Service Worker setup for browser and server environments.',
+    category: 'Template',
     href: 'https://github.com/laststance/next-msw-integration',
     logo: nextLogo,
   },
   {
-    id: 'npmPublishTool',
     name: 'npm-publish-tool',
-    category: 'npmPackage',
+    description:
+      'Streamlined tool for publishing npm packages with version management.',
+    category: 'NPM Package',
     href: 'https://github.com/laststance/npm-publish-tool',
     logo: npmLogo,
   },
   {
-    id: 'nsx',
     name: 'nsx',
-    category: 'webApp',
+    description:
+      'Personal tech resource logger. Curate and revisit valuable reads.',
+    category: 'Web App',
     href: 'https://github.com/laststance/nsx',
     logo: reactLogo,
   },
   {
-    id: 'prettierHuskyLintStagedInstaller',
     name: 'prettier-husky-lint-staged-installer',
-    category: 'npmPackage',
+    description:
+      'One command to set up Prettier formatting on staged files at pre-commit.',
+    category: 'NPM Package',
     href: 'https://github.com/laststance/prettier-husky-lint-staged-installer',
     logo: npmLogo,
   },
   {
-    id: 'reactTypescriptTodomvc2022',
     name: 'React TypeScript TodoMVC 2022',
-    category: 'template',
+    description: 'Modern TodoMVC implementation. Clean code, modern patterns.',
+    category: 'Template',
     href: 'https://github.com/laststance/react-typescript-todomvc-2022',
     logo: reactLogo,
   },
   {
-    id: 'signage',
     name: 'signage',
-    category: 'macosApp',
+    description:
+      'Dark self screen saver app for cooldown brain. Minimal distraction, maximum focus.',
+    category: 'macOS App',
     href: 'https://github.com/laststance/signage',
     logo: macosLogo,
   },
   {
-    id: 'viteRtkQuery',
     name: 'vite-rtk-query',
-    category: 'template',
+    description:
+      'Vite template for React + TypeScript + Redux Toolkit with RTK Query.',
+    category: 'Template',
     href: 'https://github.com/laststance/vite-rtk-query',
     logo: reduxLogo,
   },

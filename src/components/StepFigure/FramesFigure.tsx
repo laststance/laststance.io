@@ -161,7 +161,7 @@ function recordParts(frame: RecordedFrame): CodePart[] {
  * The reader sees the JSON line, its base64 payload decoded into escape
  * codes, and each code changing the grid or moving the cursor.
  *
- * @param props - Heading and eleven captions from the article edition.
+ * @param props - Heading and eleven captions from the article.
  * @example
  * <FramesFigure title="…" captions={elevenSentences} />
  */

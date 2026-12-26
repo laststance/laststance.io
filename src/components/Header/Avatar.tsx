@@ -1,7 +1,6 @@
 import clsx from 'clsx'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useTranslations } from 'next-intl'
 
 import avatarImage from '../../images/logo.png'
 
@@ -12,11 +11,10 @@ export function Avatar({
 }: Omit<React.ComponentPropsWithoutRef<typeof Link>, 'href'> & {
   large?: boolean
 }) {
-  const t = useTranslations('Header')
   return (
     <Link
       href="/"
-      aria-label={t('homeLabel')}
+      aria-label="Home"
       className={clsx(
         className,
         'pointer-events-auto',
@@ -28,7 +26,7 @@ export function Avatar({
     >
       <Image
         src={avatarImage}
-        alt={t('avatarAlt')}
+        alt="Ryota Murakami's profile avatar"
         sizes={large ? '4rem' : '2.25rem'}
         className={clsx(
           'rounded-full bg-zinc-100 object-cover dark:bg-zinc-800',

@@ -1,7 +1,5 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-
 import { CodeBlock, FlowBox, type CodePart, type FigureProps } from './parts'
 import { StepPlayer } from './StepPlayer'
 
@@ -82,12 +80,11 @@ const SCENES: SessionsScene[] = [
  * carry `--session NAME` reach that server's socket only, so experiments
  * never touch the default session; stop and delete remove it again.
  *
- * @param props - Heading and six captions from the article edition.
+ * @param props - Heading and six captions from the article.
  * @example
  * <SessionsFigure title="…" captions={sixSentences} />
  */
 export function SessionsFigure({ title, captions }: FigureProps) {
-  const t = useTranslations('StepFigure')
   return (
     <StepPlayer
       title={title}
@@ -103,21 +100,21 @@ export function SessionsFigure({ title, captions }: FigureProps) {
             )}
             <div className="grid gap-2 sm:grid-cols-2">
               <FlowBox
-                title={`${t('serverLabel')} · ${t('defaultSession')}`}
+                title="herdr server · default session"
                 active={s.defaultActive}
               >
                 <p className="font-mono text-[0.72rem] break-all text-zinc-600 dark:text-zinc-300">
                   ~/.config/herdr/herdr.sock
                 </p>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  {t('realWork')}
+                  your real work
                 </p>
               </FlowBox>
               <FlowBox
-                title={`${t('serverLabel')} · ${t('scratchSession')}`}
+                title="herdr server · blog-herdr-demo"
                 active={s.scratchActive}
                 dim={!s.scratchExists}
-                badge={s.scratchExists ? t('scratch') : undefined}
+                badge={s.scratchExists ? 'scratch space' : undefined}
               >
                 <p className="font-mono text-[0.72rem] break-all text-zinc-600 dark:text-zinc-300">
                   {s.scratchExists

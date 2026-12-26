@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { useTranslations } from 'next-intl'
 
 import { Text } from '@/components/ui/primitives'
 import { type ArchiveProject } from '@/lib/projects'
@@ -12,16 +11,12 @@ import { type ArchiveProject } from '@/lib/projects'
  * <ArchiveProjectListItem {...project} />
  */
 export function ArchiveProjectListItem({
-  id,
   name,
+  description,
   category,
   href,
   logo,
 }: ArchiveProject) {
-  const common = useTranslations('Common')
-  const t = useTranslations('pages.projects')
-  const description = t(`items.${id}`)
-  const categoryLabel = t(`categories.${category}`)
   return (
     <li className="border-b border-zinc-200 dark:border-zinc-800">
       <Link
@@ -54,9 +49,9 @@ export function ArchiveProjectListItem({
           transform="uppercase"
           className="ml-auto max-w-24 shrink-0 text-right text-xs text-zinc-500 dark:text-zinc-400"
         >
-          {categoryLabel}
+          {category}
         </Text>
-        <span className="sr-only">{common('newTabHint')}</span>
+        <span className="sr-only">(opens in new tab)</span>
       </Link>
     </li>
   )

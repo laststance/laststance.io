@@ -55,27 +55,9 @@ You can easily generate a new blog post template using the built-in script:
 pnpm gen
 ```
 
-Enter the English title and description, then their Japanese translations.
-The generator creates a dated pair of MDX files and a page under
-`src/app/[locale]/articles/<slug>/`. Write the English body in `content.mdx`
-and the Japanese body in `content.ja.mdx`. Keep the author and publication
-date in sync. Run `pnpm gen:manifest` after editing the article metadata.
-
-## English and Japanese
-
-Visitors whose browser prefers Japanese get the site in Japanese. Everyone else gets English. The URLs are the same for both languages. The header has a 日本語 / English switch (in the Menu panel below 640px) that overrides the browser language.
-
-- `src/proxy.ts` rewrites `/about` to `/en/about` or `/ja/about`. The browser URL does not change. It picks the language from the `NEXT_LOCALE` cookie when present, otherwise from `Accept-Language`.
-- The switch links to `/ja/about`. The proxy answers with a 307 to `/about` and sets `NEXT_LOCALE` for one year (`LOCALE_COOKIE` in `src/i18n/routing.ts`). Nothing else writes the cookie, so visitors who never switch get none. `node scripts/verify-locale.mjs <url>` checks the redirect and the cookie.
-- All UI copy lives in `src/i18n/messages/en.ts`. `src/i18n/messages/ja.ts` has the same keys with Japanese text. Copy under `pages` is read only by Server Components and never reaches the browser. Every other namespace also reaches Client Components.
-- Article bodies, titles and summaries follow the selected language. Both editions share one URL. The RSS feed and the text rendered into OG images use English.
-
-To add a string:
-
-1. Add the English text to `en.ts`. Write a link as `<link>…</link>` and a line break as `<br></br>`.
-2. Add the Japanese text under the same key in `ja.ts`. `pnpm typecheck` fails until the key exists.
-3. Read the string with `useTranslations('Namespace')` in a Server or Client Component, or with `await getTranslations('Namespace')` in an async component. Use `t.rich` for a message with tags, and pass `proseTags` from `src/i18n/proseTags.tsx` for `<br></br>`.
-4. Run `pnpm test src/i18n`. The tests fail if the Japanese text drops a `{placeholder}` or a tag, or if a message has an ICU syntax error.
+Enter the title and description. The generator creates `content.mdx` and
+`page.tsx` under `src/app/articles/<slug>/`, dated today in JST. Write the body
+in `content.mdx`. Run `pnpm gen:manifest` after editing the article metadata.
 
 ## Design Language
 

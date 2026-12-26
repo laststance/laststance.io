@@ -3,11 +3,11 @@
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 
-/** Props every figure takes: the article edition supplies the words. */
+/** Props every figure takes: the article supplies the words. */
 export interface FigureProps {
-  /** Heading of the figure, in the edition's language. */
+  /** Heading of the figure. */
   title: string
-  /** One sentence per step, in the edition's language. */
+  /** One sentence per step. */
   captions: string[]
 }
 

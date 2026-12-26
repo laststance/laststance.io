@@ -1,14 +1,11 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const widths = [320, 375, 640, 768, 1024, 1440]
 const pages = ['/', '/about']
-const LOCALE_PILL_MIN_WIDTH_PX = 640
 
 /**
  * Lists every visible header link and button that sticks out of the viewport
- * or overlaps another one, plus the page's horizontal overflow. Japanese labels
- * can break between any two characters and English labels can grow, so a header
- * that fits in one language at one width can overflow in another.
+ * or overlaps another one, plus the page's horizontal overflow.
  */
 async function headerOverflow(page: Page): Promise<string[]> {
   return page.evaluate(() => {
@@ -52,58 +49,47 @@ async function headerOverflow(page: Page): Promise<string[]> {
   })
 }
 
-const browsers = [
-  {
-    locale: 'ja-JP',
-    menuName: 'ナビゲーションメニューを開閉',
-    switchName: '表示言語を切り替え: English',
-  },
-  {
-    locale: 'en-US',
-    menuName: 'Toggle mobile navigation menu',
-    switchName: 'Switch language to 日本語',
-  },
-]
+for (const width of widths) {
+  test(`keeps every header control on screen and apart at ${width}px`, async ({
+    page,
+  }) => {
+    // Arrange
+    await page.setViewportSize({ width, height: 800 })
 
-for (const { locale, menuName, switchName } of browsers) {
-  test.describe(`${locale} browser`, () => {
-    test.use({ locale })
+    for (const path of pages) {
+      // Act
+      await page.goto(path)
+      await expect(page.locator('header').first()).toBeVisible()
+      await page.evaluate(async () => document.fonts.ready)
 
-    for (const width of widths) {
-      test(`keeps every header control on screen and apart at ${width}px`, async ({
-        page,
-      }) => {
-        // Arrange
-        await page.setViewportSize({ width, height: 800 })
-
-        for (const path of pages) {
-          // Act
-          await page.goto(path)
-          await expect(page.locator('header').first()).toBeVisible()
-
-          // Assert
-          expect(await headerOverflow(page), path).toEqual([])
-        }
-      })
-
-      test(`offers the language switch at ${width}px`, async ({ page }) => {
-        // Arrange
-        await page.setViewportSize({ width, height: 800 })
-        await page.goto('/about')
-        const header = page.locator('header').first()
-
-        // Act
-        if (width < LOCALE_PILL_MIN_WIDTH_PX) {
-          await header.getByRole('button', { name: menuName }).click()
-        }
-
-        // Assert
-        await expect(
-          page
-            .getByRole('link', { name: switchName })
-            .filter({ visible: true }),
-        ).toBeVisible()
-      })
+      // Assert
+      expect(await headerOverflow(page), path).toEqual([])
     }
+  })
+}
+
+for (const { width, visible, hidden } of [
+  { width: 767, visible: 'Menu button', hidden: 'nav links' },
+  { width: 768, visible: 'nav links', hidden: 'Menu button' },
+]) {
+  test(`shows the ${visible} and not the ${hidden} at ${width}px`, async ({
+    page,
+  }) => {
+    // Arrange
+    await page.setViewportSize({ width, height: 800 })
+    const header = page.locator('header').first()
+    const controls: Record<string, Locator> = {
+      'Menu button': header.getByRole('button', {
+        name: 'Toggle mobile navigation menu',
+      }),
+      'nav links': header.getByRole('link', { name: 'Articles' }),
+    }
+
+    // Act
+    await page.goto('/about')
+
+    // Assert
+    await expect(controls[visible]).toBeVisible()
+    await expect(controls[hidden]).toBeHidden()
   })
 }

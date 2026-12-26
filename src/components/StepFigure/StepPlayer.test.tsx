@@ -1,8 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { NextIntlClientProvider } from 'next-intl'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-
-import { catalogs } from '@/i18n/catalogs'
 
 import { StepPlayer } from './StepPlayer'
 
@@ -32,15 +29,13 @@ function stubReducedMotionQuery(): { turnOn: () => void } {
   }
 }
 
-function renderPlayer(locale: 'en' | 'ja' = 'en'): void {
+function renderPlayer(): void {
   render(
-    <NextIntlClientProvider locale={locale} messages={catalogs[locale]}>
-      <StepPlayer
-        title="Demo"
-        captions={['first sentence', 'second sentence', 'third sentence']}
-        renderStage={(step) => <span>stage {step}</span>}
-      />
-    </NextIntlClientProvider>,
+    <StepPlayer
+      title="Demo"
+      captions={['first sentence', 'second sentence', 'third sentence']}
+      renderStage={(step) => <span>stage {step}</span>}
+    />,
   )
 }
 

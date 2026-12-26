@@ -2,16 +2,13 @@ import withBundleAnalyzerOriginal from '@next/bundle-analyzer'
 import nextMDX from '@next/mdx'
 import { withSentryConfig } from '@sentry/nextjs/config'
 import { codeInspectorPlugin } from 'code-inspector-plugin'
-import createNextIntlPlugin from 'next-intl/plugin'
 
 const withBundleAnalyzer = withBundleAnalyzerOriginal({
   enabled: process.env.ANALYZE === 'true',
 })
 
-const withNextIntl = createNextIntlPlugin()
-
 /** @type {import('next').NextConfig} */
-const nextConfig = withNextIntl({
+const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   images: {
     formats: ['image/webp', 'image/avif'],
@@ -26,7 +23,7 @@ const nextConfig = withNextIntl({
     }),
   },
   productionBrowserSourceMaps: true,
-})
+}
 
 const withMDX = nextMDX({
   extension: /\.mdx?$/,

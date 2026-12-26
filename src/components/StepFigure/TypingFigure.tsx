@@ -1,7 +1,5 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-
 import { CellGrid, type CellGridProps } from './CellGrid'
 import { FlowBox, Gap, Travelling, type FigureProps } from './parts'
 import { StepPlayer } from './StepPlayer'
@@ -9,9 +7,6 @@ import { StepPlayer } from './StepPlayer'
 type Who = 'script' | 'server' | 'program' | 'observer'
 
 type Grid = Pick<CellGridProps, 'lines' | 'cursor'>
-
-/** `StepFigure` message keys for what the program box says, so each edition shows its own language. */
-type ProgramNoteKey = 'catWaiting' | 'ptyReceives' | 'ptyEchoes' | 'catPrints'
 
 interface TypingScene {
   active: Who
@@ -22,7 +17,8 @@ interface TypingScene {
   bottom?: { side: 'program' | 'observer'; text: string }
   server: Grid
   observer: Grid
-  programNote: ProgramNoteKey
+  /** What the program box says in this step. */
+  programNote: string
 }
 
 const EMPTY: Grid = { lines: [], cursor: { row: 1, col: 1 } }
@@ -38,7 +34,7 @@ const SCENES: TypingScene[] = [
     scriptCommand: TEXT_CMD,
     server: EMPTY,
     observer: EMPTY,
-    programNote: 'catWaiting',
+    programNote: 'cat (waiting for a line)',
   },
   {
     active: 'server',
@@ -46,7 +42,7 @@ const SCENES: TypingScene[] = [
     top: '"method":"pane.send_text" ⏎',
     server: EMPTY,
     observer: EMPTY,
-    programNote: 'catWaiting',
+    programNote: 'cat (waiting for a line)',
   },
   {
     active: 'program',
@@ -54,14 +50,14 @@ const SCENES: TypingScene[] = [
     bottom: { side: 'program', text: 'h i' },
     server: EMPTY,
     observer: EMPTY,
-    programNote: 'ptyReceives',
+    programNote: 'PTY ← h i',
   },
   {
     active: 'server',
     scriptCommand: TEXT_CMD,
     server: HI,
     observer: EMPTY,
-    programNote: 'ptyEchoes',
+    programNote: 'PTY echoes h i',
   },
   {
     active: 'observer',
@@ -69,28 +65,28 @@ const SCENES: TypingScene[] = [
     bottom: { side: 'observer', text: 'ESC[1;1H hi ESC[1;3H' },
     server: HI,
     observer: EMPTY,
-    programNote: 'ptyEchoes',
+    programNote: 'PTY echoes h i',
   },
   {
     active: 'observer',
     scriptCommand: TEXT_CMD,
     server: HI,
     observer: HI,
-    programNote: 'ptyEchoes',
+    programNote: 'PTY echoes h i',
   },
   {
     active: 'script',
     scriptCommand: KEY_CMD,
     server: HI,
     observer: HI,
-    programNote: 'ptyEchoes',
+    programNote: 'PTY echoes h i',
   },
   {
     active: 'program',
     scriptCommand: KEY_CMD,
     server: HI_HI,
     observer: HI,
-    programNote: 'catPrints',
+    programNote: 'cat prints: hi',
   },
   {
     active: 'observer',
@@ -98,7 +94,7 @@ const SCENES: TypingScene[] = [
     bottom: { side: 'observer', text: 'ESC[2;1H hi ESC[3;1H' },
     server: HI_HI,
     observer: HI_HI,
-    programNote: 'catPrints',
+    programNote: 'cat prints: hi',
   },
 ]
 
@@ -107,12 +103,11 @@ const SCENES: TypingScene[] = [
  * reach the program in its PTY, the echo changes the server's grid, and a
  * patch brings the new picture to an observer.
  *
- * @param props - Heading and nine captions from the article edition.
+ * @param props - Heading and nine captions from the article.
  * @example
  * <TypingFigure title="…" captions={nineSentences} />
  */
 export function TypingFigure({ title, captions }: FigureProps) {
-  const t = useTranslations('StepFigure')
   return (
     <StepPlayer
       title={title}
@@ -121,7 +116,7 @@ export function TypingFigure({ title, captions }: FigureProps) {
         const s = SCENES[step]
         return (
           <div className="mx-auto max-w-md">
-            <FlowBox title={t('scriptLabel')} active={s.active === 'script'}>
+            <FlowBox title="Your script" active={s.active === 'script'}>
               <p className="font-mono text-[0.72rem] break-all text-zinc-700 sm:text-xs dark:text-zinc-200">
                 $ {s.scriptCommand}
               </p>
@@ -135,7 +130,7 @@ export function TypingFigure({ title, captions }: FigureProps) {
             ) : (
               <Gap />
             )}
-            <FlowBox title={t('serverLabel')} active={s.active === 'server'}>
+            <FlowBox title="herdr server" active={s.active === 'server'}>
               <CellGrid
                 cols={8}
                 rows={3}
@@ -169,16 +164,13 @@ export function TypingFigure({ title, captions }: FigureProps) {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <FlowBox
-                title={`${t('programLabel')} · ${t('ptyLabel')}`}
-                active={s.active === 'program'}
-              >
+              <FlowBox title="Program · PTY" active={s.active === 'program'}>
                 <p className="font-mono text-[0.72rem] text-zinc-700 sm:text-xs dark:text-zinc-200">
-                  {t(s.programNote)}
+                  {s.programNote}
                 </p>
               </FlowBox>
               <FlowBox
-                title={t('observerLabel')}
+                title="Observer (mirror)"
                 active={s.active === 'observer'}
               >
                 <CellGrid

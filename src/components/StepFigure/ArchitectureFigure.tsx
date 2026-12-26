@@ -1,7 +1,5 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-
 import { CellGrid } from './CellGrid'
 import { FlowBox, Gap, Travelling, type FigureProps } from './parts'
 import { StepPlayer } from './StepPlayer'
@@ -66,12 +64,11 @@ const SCENES: ArchitectureScene[] = [
  * server applies it to its own grid, and windows and scripts are both just
  * clients of that server.
  *
- * @param props - Heading and six captions from the article edition.
+ * @param props - Heading and six captions from the article.
  * @example
  * <ArchitectureFigure title="…" captions={sixSentences} />
  */
 export function ArchitectureFigure({ title, captions }: FigureProps) {
-  const t = useTranslations('StepFigure')
   return (
     <StepPlayer
       title={title}
@@ -80,12 +77,9 @@ export function ArchitectureFigure({ title, captions }: FigureProps) {
         const scene = SCENES[step]
         return (
           <div className="mx-auto max-w-md">
-            <FlowBox
-              title={`${t('programLabel')}: cat`}
-              active={scene.active === 'program'}
-            >
+            <FlowBox title="Program: cat" active={scene.active === 'program'}>
               <p className="font-mono text-xs text-zinc-600 dark:text-zinc-300">
-                stdout → {t('ptyLabel')}
+                stdout → PTY
               </p>
             </FlowBox>
             {/* Program traffic flows between the program and the server */}
@@ -94,10 +88,7 @@ export function ArchitectureFigure({ title, captions }: FigureProps) {
             ) : (
               <Gap />
             )}
-            <FlowBox
-              title={t('serverLabel')}
-              active={scene.active === 'server'}
-            >
+            <FlowBox title="herdr server" active={scene.active === 'server'}>
               <CellGrid
                 cols={6}
                 rows={2}
@@ -117,10 +108,10 @@ export function ArchitectureFigure({ title, captions }: FigureProps) {
             )}
             <div className="grid grid-cols-2 gap-2">
               <FlowBox
-                title={t('windowLabel')}
+                title="herdr window (client)"
                 active={scene.active === 'window'}
                 dim={scene.windowGone}
-                badge={scene.windowGone ? t('noWindow') : undefined}
+                badge={scene.windowGone ? 'no window needed' : undefined}
               >
                 <CellGrid
                   cols={6}
@@ -131,10 +122,7 @@ export function ArchitectureFigure({ title, captions }: FigureProps) {
                   cursor={scene.windowShowsHi ? { row: 1, col: 3 } : null}
                 />
               </FlowBox>
-              <FlowBox
-                title={t('scriptLabel')}
-                active={scene.active === 'script'}
-              >
+              <FlowBox title="Your script" active={scene.active === 'script'}>
                 <p className="font-mono text-xs break-all text-zinc-600 dark:text-zinc-300">
                   herdr pane read …
                 </p>
