@@ -43,7 +43,7 @@ function SocialLink({
     <li className={clsx(className, 'flex')}>
       <Link
         href={href}
-        className="group flex min-h-11 items-center text-base font-medium text-zinc-800 transition hover:text-teal-500 sm:text-lg dark:text-zinc-200 dark:hover:text-teal-500"
+        className="group link-hover flex min-h-11 items-center text-base font-medium text-zinc-800 transition sm:text-lg dark:text-zinc-200"
         {...(isExternalLink && !isEmailLink
           ? {
               target: '_blank',
@@ -103,7 +103,7 @@ export default function About() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ryota Murakami's personal website (opens in new tab)"
-                className="text-teal-500 hover:text-teal-600 dark:hover:text-teal-400"
+                className="text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300"
               >
                 Ryota Murakami live in Tokyo,
               </a>

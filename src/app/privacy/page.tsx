@@ -73,7 +73,7 @@ export default function Privacy() {
           <Paragraph>
             Questions about this policy can go to{' '}
             <a
-              className="text-teal-500 hover:underline"
+              className="text-teal-700 hover:underline dark:text-teal-400"
               href="mailto:dojce1048@gmail.com"
             >
               dojce1048@gmail.com

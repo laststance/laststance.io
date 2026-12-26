@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { expect } from 'storybook/test'
 
 import { NavItem } from './NavItem'
 
@@ -66,6 +67,12 @@ export const Active: Story = {
         pathname: '/about',
       },
     },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'About' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   },
 }
 
