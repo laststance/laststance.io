@@ -72,6 +72,42 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     status: 'Active',
   },
   {
+    name: 'Deep Trace Navigation',
+    description:
+      'Replay deep-trace Markdown tables as native VS Code editor navigation steps. Bundles the /deep-trace agent skill that writes them.',
+    category: 'VS Code Extension',
+    href: 'https://marketplace.visualstudio.com/items?itemName=laststance.deep-trace-navigation',
+    logo: vscodeLogo,
+    status: 'Active',
+  },
+  {
+    name: 'Debug MCP Bridge',
+    description:
+      'Let AI agents control the VS Code debugger. Set breakpoints, step, and inspect runtime state over a local HTTP bridge or MCP.',
+    category: 'VS Code Extension',
+    href: 'https://marketplace.visualstudio.com/items?itemName=laststance.vscode-debug-mcp-bridge',
+    logo: vscodeLogo,
+    status: 'Active',
+  },
+  {
+    name: 'Pandabrew',
+    description:
+      'Homebrew for the apps you build yourself. Publish a build to your own private GitHub repository and install it on every Mac you own with one command.',
+    category: 'Developer Tool',
+    href: 'https://pandabrew.laststance.io/',
+    logo: macosLogo,
+    status: 'Active',
+  },
+  {
+    name: 'v',
+    description:
+      'Side-by-side shells in a single Terminal.app tab. Run v at a prompt to open two independent shells in the current directory.',
+    category: 'Developer Tool',
+    href: 'https://github.com/laststance/v',
+    logo: shellLogo,
+    status: 'Active',
+  },
+  {
     name: 'Tailwind CSS Canonical Classes',
     description:
       'Automatically convert non-canonical Tailwind CSS v4 classes to their canonical equivalents. Prettier plugin, CLI, and core library.',
@@ -90,6 +126,15 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     status: 'Maintained',
   },
   {
+    name: 'happy-dom-extended',
+    description:
+      'Jest and Vitest environments for browser tests in Node.js. Happy DOM with real 2D Canvas rendering, dedicated Workers, and more working Web APIs.',
+    category: 'NPM Package',
+    href: 'https://github.com/laststance/happy-dom-extended',
+    logo: npmLogo,
+    status: 'Active',
+  },
+  {
     name: 'GitBox',
     description:
       'A web application for managing GitHub repositories in Kanban board format. Organize your repos visually and boost productivity.',
@@ -97,6 +142,24 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
     href: 'https://gitbox-laststance.vercel.app/',
     logo: git,
     status: 'Daily tool',
+  },
+  {
+    name: 'Geek Infiltration',
+    description:
+      'GitHub activity timeline and release feed for the developers you follow and the repositories you star.',
+    category: 'Web App',
+    href: 'https://geek-infiltration.vercel.app/',
+    logo: reactLogo,
+    status: 'Active',
+  },
+  {
+    name: 'React Web Dev Wiki',
+    description:
+      'A field guide to React libraries and developer tools, organized by what you want to build. See where each library fits and when to choose another.',
+    category: 'Web App',
+    href: 'https://react-web-dev-wiki.vercel.app/',
+    logo: reactLogo,
+    status: 'Active',
   },
   {
     name: 'react-lightbox',

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { getPublishedProjects, PROJECT_DISPLAY } from './projects'
 
 describe('project publication', () => {
-  it('hides all requested Stable projects while keeping the eight featured projects', () => {
+  it('hides all requested Stable projects while keeping the fifteen featured projects', () => {
     // Arrange
     const display = PROJECT_DISPLAY
     // Act
@@ -13,9 +13,16 @@ describe('project publication', () => {
     expect(featured.map((project) => project.name)).toEqual([
       'Skills Desktop',
       'Go To Definition for JSDoc',
+      'Deep Trace Navigation',
+      'Debug MCP Bridge',
+      'Pandabrew',
+      'v',
       'Tailwind CSS Canonical Classes',
       '@laststance/redux-storage-middleware',
+      'happy-dom-extended',
       'GitBox',
+      'Geek Infiltration',
+      'React Web Dev Wiki',
       'react-lightbox',
       'react-flow-scrollbar',
       'eslint-config-ts-prefixer',
@@ -28,7 +35,7 @@ describe('project publication', () => {
     // Act
     const { featured, stable } = getPublishedProjects(display)
     // Assert
-    expect(featured).toHaveLength(7)
+    expect(featured).toHaveLength(14)
     expect(featured.map((project) => project.name)).not.toContain(
       'Skills Desktop',
     )

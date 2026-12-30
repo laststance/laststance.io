@@ -10,7 +10,7 @@ test('project descriptions stay visible and hidden Stable projects leave no sect
     'section[aria-label="Featured projects"] article',
   )
   // Assert
-  await expect(projects).toHaveCount(8)
+  await expect(projects).toHaveCount(15)
   await expect(projects.first().locator('p').first()).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'Stable', exact: true }),
