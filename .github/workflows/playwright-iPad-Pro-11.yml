@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      statuses: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,15 +38,12 @@ jobs:
       - name: Playwright tests
         shell: bash
         run: pnpm exec playwright test --project='iPad Pro 11' --project='iPad Pro 11 landscape' 2>&1 | tee playwright-output.txt
-      - name: Report the Argos result as a commit status
+      - name: Save the Argos result
         if: ${{ !cancelled() && github.actor != 'dependabot[bot]' }}
         continue-on-error: true
         env:
           ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
-          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          STATUS_CONTEXT: Argos (iPad Pro 11)
-        run: node scripts/argos-status.mjs playwright-output.txt
+        run: node scripts/argos-result.mjs playwright-output.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && hashFiles('argos-result.json') != '' }}
         with:

@@ -29,7 +29,7 @@
 - Reuse `setupTests.ts` for shared mocks.
 - Scope e2e scenarios per route; run `pnpm playwright:headed` when debugging UI states.
 - Aim to update or create Storybook stories alongside component changes so `pnpm test:storybook` covers new surfaces.
-- Visual diffs: each e2e workflow sets an `Argos (<device>)` commit status and uploads an `argos-result-<device>` artifact (build plus snapshots needing review); read it with `gh run download <run-id> -n argos-result-chrome`.
+- Visual diffs: the Argos GitHub App sets an `argos/<device>` commit status, which turns green once the changes are approved in Argos. Each e2e workflow uploads an `argos-result-<device>` artifact (build plus snapshots needing review); read it with `gh run download <run-id> -n argos-result-chrome`.
 
 ## Commit & Pull Request Guidelines
 
