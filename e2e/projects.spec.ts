@@ -25,7 +25,7 @@ test('published projects show their purpose without status labels', async ({
   await expect(skillsDesktop).not.toContainText('Active')
   await expect(
     page.locator('section[aria-label="Featured projects"] article'),
-  ).toHaveCount(8)
+  ).toHaveCount(15)
   await expect(
     page.locator('section[aria-label="Stable projects"]'),
   ).toHaveCount(0)

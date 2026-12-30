@@ -13,7 +13,7 @@ export default meta
 
 type Story = StoryObj<typeof FeaturedProjectListItem>
 export const Default: Story = { args: FEATURED_PROJECTS[0] }
-export const LongName: Story = { args: FEATURED_PROJECTS[3] }
+export const LongName: Story = { args: FEATURED_PROJECTS[7] }
 export const FullList: Story = {
   render: () => (
     <div>
